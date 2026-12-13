@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d12">
+  <meta name="description" content="Betsie Development creates modern business websites, e-commerce stores, landing pages, dashboards and custom digital platforms.">
+  <meta name="google-oauth-client-id" content="YOUR_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com">
+  <title>Betsie Development — Your Vision, Our Creation</title>
+  <style>
+    :root{--bg:#080d12;--panel:#101820;--panel2:#0d151c;--text:#f3f8fa;--muted:#9aabb5;--accent:#27e0c0;--line:rgba(255,255,255,.09);--max:1160px}
+    *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .nav{position:sticky;top:0;z-index:10;background:rgba(8,13,18,.84);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .navin{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;letter-spacing:-.7px;font-size:1.18rem}.brand span{color:var(--accent)}
+    .nav-left{display:flex;align-items:center;gap:18px}.nav-right{display:flex;align-items:center;gap:10px}.auth-nav{display:flex;align-items:center;gap:7px}.auth-nav button{height:38px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--text);font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}.auth-nav button:last-child{border-color:var(--accent);background:var(--accent);color:#06110f}
+    .links{display:flex;gap:28px;color:#c0cbd1;font-size:.92rem}.links a:hover{color:var(--accent)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:10px;background:var(--accent);color:#06110f;font-weight:800;border:1px solid var(--accent);transition:.2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(39,224,192,.18)}.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}.btn.ghost:hover{border-color:var(--accent);color:var(--accent);box-shadow:none}
+    .hero{position:relative;overflow:hidden;padding:112px 0 94px;background:radial-gradient(ellipse at 82% 35%,rgba(39,224,192,.12),transparent 35%),linear-gradient(180deg,#0a1117 0%,var(--bg) 100%)}
+    .hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(39,224,192,.13);border-radius:50%;right:-120px;top:40px;box-shadow:0 0 0 45px rgba(39,224,192,.025),0 0 0 90px rgba(39,224,192,.018);pointer-events:none}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    .dot{width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 14px var(--accent)}
+    h1{font-size:clamp(2.8rem,7vw,5.8rem);line-height:1.02;letter-spacing:-.065em;max-width:850px;margin:22px 0}
+    h1 em{font-style:normal;color:var(--accent)}.lead{max-width:650px;color:var(--muted);font-size:1.13rem}
+    .heroactions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.hero-note{margin-top:58px;color:#71818a;font-size:.83rem;letter-spacing:.04em}
+    section{padding:88px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}
+    .kicker{color:var(--accent);font-size:.76rem;font-weight:850;letter-spacing:2px;text-transform:uppercase}
+    h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.05em;line-height:1.1;margin:10px 0 0}.section-desc{color:var(--muted);max-width:430px;margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{padding:25px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));min-height:190px;transition:.22s}
+    .service:hover{transform:translateY(-5px);border-color:rgba(39,224,192,.5);background:linear-gradient(145deg,rgba(39,224,192,.08),rgba(255,255,255,.012))}
+    .service:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .ico{width:43px;height:43px;border-radius:12px;background:rgba(39,224,192,.1);color:var(--accent);display:grid;place-items:center;font-size:1.25rem;margin-bottom:19px}
+    h3{margin:0 0 8px;font-size:1.08rem}.service p,.project p{margin:0;color:var(--muted);font-size:.92rem}
+    .work{background:var(--panel2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.project{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+    .mock{height:190px;padding:18px;background:linear-gradient(135deg,#14252b,#0d151b);position:relative;overflow:hidden}
+    .mock:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(39,224,192,.13);right:-70px;top:-100px}
+    .browser{position:relative;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:rgba(5,12,16,.72);height:100%;padding:13px}
+    .browserbar{display:flex;gap:5px;margin-bottom:13px}.browserbar i{width:6px;height:6px;border-radius:50%;background:#60717a}
+    .mockline{height:7px;width:55%;border-radius:9px;background:rgba(39,224,192,.75);margin:12px 0}.mockline.short{width:32%;background:rgba(255,255,255,.2)}.mockbox{height:54px;width:100%;border:1px solid rgba(255,255,255,.12);border-radius:6px;margin-top:13px}
+    .projectbody{padding:20px}.tag{display:inline-block;color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:9px}
+    .projectbody h3{font-size:1.05rem}.project-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:#82949d;font-size:.8rem}
+    .project-foot a:last-child{color:var(--accent)}
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.step{border-top:1px solid var(--line);padding-top:20px}.num{color:var(--accent);font-weight:850;font-size:.8rem;letter-spacing:1px}.step h3{margin-top:12px}
+    .cta{padding:64px;border-radius:22px;background:radial-gradient(circle at 90% 10%,rgba(39,224,192,.18),transparent 35%),#101a20;border:1px solid rgba(39,224,192,.2);display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .cta h2{max-width:650px}.cta p{color:var(--muted);margin-bottom:0}
+    footer{padding:30px 0;border-top:1px solid var(--line);color:#81919a;font-size:.85rem}.footerin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-contact{display:flex;flex-direction:column;gap:5px}.footer-contact a:hover{color:var(--accent)}
+    .menu-toggle{display:flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);cursor:pointer}
+    .menu-toggle span,.menu-toggle span:before,.menu-toggle span:after{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:.25s}
+    .menu-toggle span{position:relative}.menu-toggle span:before,.menu-toggle span:after{content:"";position:absolute;left:0}.menu-toggle span:before{top:-6px}.menu-toggle span:after{top:6px}
+    .menu-toggle.is-open span{background:transparent}.menu-toggle.is-open span:before{top:0;transform:rotate(45deg)}.menu-toggle.is-open span:after{top:0;transform:rotate(-45deg)}
+    .site-menu{position:fixed;inset:0;z-index:100;display:grid;grid-template-rows:auto 1fr;overflow:auto;background:rgba(8,13,18,.98);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .28s ease,transform .28s ease,visibility .28s}
+    .site-menu.is-open{opacity:1;visibility:visible;transform:translateY(0)}
+    .menu-head{height:76px;border-bottom:1px solid var(--line)}.menu-head .navin{height:76px}
+    .menu-content{width:min(1160px,calc(100% - 40px));margin:auto;padding:28px 0}
+    .menu-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .menu-link{min-height:62px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);transition:.2s}
+    .menu-link:hover,.menu-link:focus-visible{border-color:var(--accent);background:rgba(39,224,192,.07);outline:none;transform:translateY(-2px)}
+    .menu-link span{display:block;color:var(--accent);font-size:.72rem;font-weight:850;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}.menu-link strong{font-size:1.08rem}
+    .auth-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,8,11,.78);backdrop-filter:blur(12px)}
+    .auth-modal.is-open{display:flex}
+    .auth-card{width:min(440px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:28px;border:1px solid var(--line);border-radius:18px;background:#101820;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+    .auth-head{display:flex;align-items:center;justify-content:space-between;gap:15px}.auth-head h2{font-size:1.7rem;margin:0}.auth-close{width:38px;height:38px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--text);font-size:1.2rem;cursor:pointer}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;margin:22px 0 18px;padding:4px;border:1px solid var(--line);border-radius:10px}.auth-tab{padding:9px;border:0;border-radius:7px;background:transparent;color:var(--muted);font:inherit;font-weight:800;cursor:pointer}.auth-tab.is-active{background:var(--accent);color:#06110f}
+    .auth-form{display:none}.auth-form.is-active{display:grid;gap:13px}.auth-field{display:grid;gap:7px}.auth-field label{font-size:.86rem;font-weight:750}.auth-field input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font:inherit}.auth-field input:focus{outline:2px solid rgba(39,224,192,.5);border-color:var(--accent)}
+    .auth-submit{width:100%;margin-top:4px;font:inherit;cursor:pointer}.auth-status{min-height:22px;margin:0;color:#ff9a9a;font-size:.86rem}.auth-status.is-success{color:var(--accent)}
+    .auth-divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.78rem}.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:var(--line)}
+    .auth-provider{display:flex;align-items:center;justify-content:center;width:100%;min-height:45px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font:inherit;font-weight:800;cursor:pointer}.auth-provider:hover{border-color:var(--accent)}
+    .auth-provider:disabled{opacity:.65;cursor:wait}
+    .account-actions{display:flex;gap:8px}.account-actions button{border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--text);padding:8px 10px;font:inherit;cursor:pointer}
+    body.menu-open{overflow:hidden}
+    @media(max-width:850px){.links{gap:15px}.grid,.projects{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-desc{margin-top:15px}.menu-content{padding:24px 0}.menu-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.wrap{width:min(var(--max),calc(100% - 30px))}.navin{height:66px}.links{display:none}.nav .btn{display:none}.nav-left{gap:10px}.auth-nav{gap:5px}.auth-nav button{height:34px;padding:0 8px;font-size:.72rem}.menu-toggle{display:flex}.hero{padding:82px 0 70px}section{padding:68px 0}.grid,.projects,.process{grid-template-columns:1fr}.cta{padding:30px;display:block}.cta .btn{margin-top:22px}.mock{height:175px}.menu-head,.menu-head .navin{height:66px}.menu-content{width:calc(100% - 30px);padding:18px 0}.menu-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.menu-link{min-height:60px;padding:9px 10px}.menu-link strong{font-size:.92rem}.menu-link span{font-size:.62rem;margin-bottom:4px}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap navin">
+      <div class="nav-left">
+        <a class="brand" href="#home">BETSIE<span>.</span></a>
+        <div class="auth-nav" aria-label="Account">
+          <button type="button" class="auth-open" data-auth-mode="signin">Sign In</button>
+          <button type="button" class="auth-open" data-auth-mode="signup">Sign Up</button>
+        </div>
+      </div>
+      <nav class="links" aria-label="Main navigation">
+        <a href="#services">Services</a><a href="#work">Showcase</a><a href="#process">Process</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu"><span aria-hidden="true"></span></button>
+        <a class="btn" href="project.html">Start a project <span>↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <aside class="site-menu" id="site-menu" aria-label="Site menu" aria-hidden="true">
+    <div class="menu-head">
+      <div class="wrap navin">
+        <a class="brand" href="#home">BETSIE<span>.</span></a>
+        <button class="menu-toggle is-open" type="button" aria-controls="site-menu" aria-expanded="true" aria-label="Close menu"><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <div class="menu-content">
+      <nav class="menu-links" aria-label="Full site navigation">
+        <a class="menu-link" href="#home"><span>01</span><strong>Home</strong></a>
+        <a class="menu-link" href="#services"><span>02</span><strong>Services</strong></a>
+        <a class="menu-link" href="#work"><span>03</span><strong>Showcase</strong></a>
+        <a class="menu-link" href="#process"><span>04</span><strong>Process</strong></a>
+        <a class="menu-link" href="business-websites.html"><span>05</span><strong>Business Websites</strong></a>
+        <a class="menu-link" href="ecommerce-websites.html"><span>06</span><strong>E-commerce Websites</strong></a>
+        <a class="menu-link" href="landing-pages.html"><span>07</span><strong>Landing Pages</strong></a>
+        <a class="menu-link" href="advertising-websites.html"><span>08</span><strong>Advertising Websites</strong></a>
+        <a class="menu-link" href="admin-dashboards.html"><span>09</span><strong>Admin Panels &amp; Dashboards</strong></a>
+        <a class="menu-link" href="web-interfaces.html"><span>10</span><strong>Web Interfaces</strong></a>
+        <a class="menu-link" href="custom-platforms.html"><span>11</span><strong>Custom Online Platforms</strong></a>
+        <a class="menu-link" href="project.html"><span>12</span><strong>Start a Project</strong></a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-hidden="true">
+    <div class="auth-card">
+      <div class="auth-head">
+        <h2 id="auth-title">Sign in</h2>
+        <button class="auth-close" type="button" aria-label="Close account dialog">×</button>
+      </div>
+      <div class="auth-tabs" role="tablist" aria-label="Account options">
+        <button class="auth-tab is-active" type="button" role="tab" data-auth-mode="signin" aria-selected="true">Sign In</button>
+        <button class="auth-tab" type="button" role="tab" data-auth-mode="signup" aria-selected="false">Sign Up</button>
+      </div>
+      <form class="auth-form is-active" id="signin-form" novalidate>
+        <div class="auth-field"><label for="signin-email">Email address</label><input id="signin-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@gmail.com"></div>
+        <div class="auth-field"><label for="signin-password">Password</label><input id="signin-password" name="password" type="password" autocomplete="current-password" minlength="8" required></div>
+        <button class="btn auth-submit" type="submit">Sign in <span>↗</span></button>
+      </form>
+      <form class="auth-form" id="signup-form" novalidate>
+        <div class="auth-field"><label for="signup-name">Your name</label><input id="signup-name" name="name" autocomplete="name" minlength="2" maxlength="80" required placeholder="Name"></div>
+        <div class="auth-field"><label for="signup-email">Email address</label><input id="signup-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@gmail.com"></div>
+        <div class="auth-field"><label for="signup-password">Password</label><input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><span class="form-note">Use at least 8 characters.</span></div>
+        <button class="btn auth-submit" type="submit">Create account <span>↗</span></button>
+      </form>
+      <div class="auth-divider">or</div>
+      <button class="auth-provider" id="google-provider" type="button">Continue with Google</button>
+      <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="eyebrow"><span class="dot"></span> Digital solutions studio</div>
+        <h1>Your vision.<br><em>Our creation.</em></h1>
+        <p class="lead">Betsie Development builds modern, functional and memorable digital experiences. Explore our website solutions and find the right starting point for your next idea.</p>
+        <div class="heroactions">
+          <a class="btn" href="#work">Explore showcase <span>↘</span></a>
+          <a class="btn ghost" href="#services">View services</a>
+        </div>
+        <div class="hero-note">DESIGN · DEVELOPMENT · DIGITAL EXPERIENCE</div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">What we create</div><h2>Digital solutions<br>built to move you forward.</h2></div>
+          <p class="section-desc">From a focused landing page to a complete online platform, choose the solution that fits your goals.</p>
+        </div>
+        <div class="grid">
+          <a class="service" href="business-websites.html"><div class="ico">▦</div><h3>Business Websites</h3><p>Professional websites that introduce your business and build trust with your audience.</p></a>
+          <a class="service" href="ecommerce-websites.html"><div class="ico">◇</div><h3>E-commerce Websites</h3><p>Online stores designed to present products clearly and make shopping simple.</p></a>
+          <a class="service" href="landing-pages.html"><div class="ico">↗</div><h3>Landing Pages</h3><p>Focused pages that communicate one clear message and encourage action.</p></a>
+          <a class="service" href="advertising-websites.html"><div class="ico">◎</div><h3>Advertising Websites</h3><p>Campaign-ready websites that showcase offers, services and promotions.</p></a>
+          <a class="service" href="admin-dashboards.html"><div class="ico">▤</div><h3>Admin Panels &amp; Dashboards</h3><p>Organized interfaces for managing information, activity and business operations.</p></a>
+          <a class="service" href="web-interfaces.html"><div class="ico">✳</div><h3>Web Interfaces</h3><p>Clean, intuitive user interfaces for digital products and online services.</p></a>
+          <a class="service" href="custom-platforms.html"><div class="ico">⌘</div><h3>Custom Online Platforms</h3><p>Purpose-built web platforms shaped around your unique idea and workflow.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Selected concepts</div><h2>Ideas brought to the screen.</h2></div>
+          <p class="section-desc">A preview area for your work. Replace these concept cards with your real projects, screenshots and live demo links.</p>
+        </div>
+        <div class="projects">
+          <article class="project"><div class="mock"><div class="browser"><div class="browserbar"><i></i><i></i><i></i></div><div class="mockline short"></div><div class="mockline"></div><div class="mockbox"></div></div></div><div class="projectbody"><span class="tag">Business website</span><h3>Business Showcase</h3><p>A clear online home for a growing brand.</p><div class="project-foot"><span>Concept preview</span><a href="project.html?projectType=Business%20Websites">Start a similar project ↗</a></div></div></article>
+          <article class="project"><div class="mock"><div class="browser"><div class="browserbar"><i></i><i></i><i></i></div><div class="mockline"></div><div style="display:flex;gap:8px"><div class="mockbox"></div><div class="mockbox"></div></div></div></div><div class="projectbody"><span class="tag">E-commerce</span><h3>Online Store</h3><p>A product-first shopping experience.</p><div class="project-foot"><span>Concept preview</span><a href="project.html?projectType=E-commerce%20Websites">Start a similar project ↗</a></div></div></article>
+          <article class="project"><div class="mock"><div class="browser"><div class="browserbar"><i></i><i></i><i></i></div><div class="mockline short"></div><div class="mockline"></div><div class="mockline short"></div><div class="mockbox"></div></div></div><div class="projectbody"><span class="tag">Dashboard</span><h3>Admin Dashboard</h3><p>A practical interface for everyday management.</p><div class="project-foot"><span>Concept preview</span><a href="project.html?projectType=Admin%20Panels%20%26%20Dashboards">Start a similar project ↗</a></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">How it works</div><h2>Simple from idea to launch.</h2></div><p class="section-desc">A straightforward process keeps every project clear, collaborative and focused.</p></div>
+        <div class="process">
+          <div class="step"><div class="num">01 / DISCOVER</div><h3>Tell us your idea</h3><p class="section-desc">We learn about your goals, audience and requirements.</p></div>
+          <div class="step"><div class="num">02 / PLAN</div><h3>Shape the solution</h3><p class="section-desc">We define the pages, features and visual direction.</p></div>
+          <div class="step"><div class="num">03 / BUILD</div><h3>Create and refine</h3><p class="section-desc">The website is developed and refined around your feedback.</p></div>
+          <div class="step"><div class="num">04 / LAUNCH</div><h3>Go live</h3><p class="section-desc">Your finished project is prepared for its audience.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="cta">
+          <div><div class="kicker">Have a project in mind?</div><h2>Let's build something that works.</h2><p>Tell us what you need and let's turn your idea into a digital experience.</p></div>
+          <a class="btn" href="project.html">Start a project <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footerin">
+    <a class="brand" href="#home">BETSIE<span>.</span></a>
+    <div class="footer-contact" aria-label="Contact and social profiles">
+      <a href="https://wa.me/994777405556" target="_blank" rel="noopener noreferrer">Chat on WhatsApp: +994 77 740 55 56 ↗</a>
+      <a href="https://www.tiktok.com/@betsiedevelopment" target="_blank" rel="noopener noreferrer">TikTok: Betsie Development (@betsiedevelopment) ↗</a>
+      <a href="https://www.instagram.com/betsiedevelopment/" target="_blank" rel="noopener noreferrer">Instagram: Betsie Development (@betsiedevelopment) ↗</a>
+    </div>
+    <span>© <span id="year"></span> Betsie Development. All rights reserved.</span><span>Your Vision, Our Creation.</span>
+  </div></footer>
+  <script src="interaction-guards.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    (function () {
+      const menu = document.getElementById('site-menu');
+      const menuButtons = document.querySelectorAll('.menu-toggle');
+      const menuLinks = menu.querySelectorAll('a');
+
+      function setMenu(open) {
+        menu.classList.toggle('is-open', open);
+        menu.setAttribute('aria-hidden', String(!open));
+        document.body.classList.toggle('menu-open', open);
+        menuButtons.forEach(function (button) {
+          button.setAttribute('aria-expanded', String(open));
+        });
+        if (open) {
+          menu.querySelector('.menu-toggle').focus();
+        }
+      }
+
+      menuButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          setMenu(!menu.classList.contains('is-open'));
+        });
+      });
+
+      menuLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenu(false);
+        });
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+          setMenu(false);
+        }
+      });
+
+      const authModal = document.getElementById('auth-modal');
+      const authTitle = document.getElementById('auth-title');
+      const authStatus = document.getElementById('auth-status');
+      const authTabs = Array.from(document.querySelectorAll('.auth-tab'));
+      const signinForm = document.getElementById('signin-form');
+      const signupForm = document.getElementById('signup-form');
+      const accountsKey = 'betsieAccounts';
+      const sessionKey = 'betsieSession';
+
+      function normalizeEmail(value) {
+        return value.trim().toLowerCase();
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normalizeEmail(value));
+      }
+
+      function getAccounts() {
+        try {
+          const accounts = JSON.parse(localStorage.getItem(accountsKey) || '[]');
+          return Array.isArray(accounts) ? accounts : [];
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function saveAccounts(accounts) {
+        localStorage.setItem(accountsKey, JSON.stringify(accounts));
+      }
+
+      function bytesToBase64(bytes) {
+        return btoa(String.fromCharCode(...new Uint8Array(bytes)));
+      }
+
+      function base64ToBytes(value) {
+        return Uint8Array.from(atob(value), function (character) {
+          return character.charCodeAt(0);
+        });
+      }
+
+      async function hashPassword(password, salt) {
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error('Secure password storage is unavailable in this browser.');
+        }
+        const encoder = new TextEncoder();
+        const key = await crypto.subtle.importKey(
+          'raw',
+          encoder.encode(password),
+          'PBKDF2',
+          false,
+          ['deriveBits']
+        );
+        const derived = await crypto.subtle.deriveBits(
+          {
+            name: 'PBKDF2',
+            salt: base64ToBytes(salt),
+            iterations: 120000,
+            hash: 'SHA-256'
+          },
+          key,
+          256
+        );
+        return bytesToBase64(derived);
+      }
+
+      function setAuthStatus(message, success) {
+        authStatus.textContent = message;
+        authStatus.classList.toggle('is-success', Boolean(success));
+      }
+
+      function setAuthMode(mode) {
+        const isSignin = mode === 'signin';
+        authTitle.textContent = isSignin ? 'Sign in' : 'Sign up';
+        signinForm.classList.toggle('is-active', isSignin);
+        signupForm.classList.toggle('is-active', !isSignin);
+        authTabs.forEach(function (tab) {
+          const active = tab.dataset.authMode === mode;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        setAuthStatus('', false);
+      }
+
+      function openAuth(mode) {
+        setMenu(false);
+        setAuthMode(mode);
+        authModal.classList.add('is-open');
+        authModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('menu-open');
+        window.setTimeout(function () {
+          const firstInput = authModal.querySelector('.auth-form.is-active input');
+          if (firstInput) firstInput.focus();
+        }, 0);
+      }
+
+      function closeAuth() {
+        authModal.classList.remove('is-open');
+        authModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('menu-open');
+      }
+
+      document.querySelectorAll('.auth-open').forEach(function (button) {
+        button.addEventListener('click', function () {
+          openAuth(button.dataset.authMode);
+        });
+      });
+
+      authTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setAuthMode(tab.dataset.authMode);
+        });
+      });
+
+      document.querySelector('.auth-close').addEventListener('click', closeAuth);
+      authModal.addEventListener('click', function (event) {
+        if (event.target === authModal) closeAuth();
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && authModal.classList.contains('is-open')) {
+          closeAuth();
+        }
+      });
+
+      signupForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const name = signupForm.elements.name.value.trim();
+        const email = normalizeEmail(signupForm.elements.email.value);
+        const password = signupForm.elements.password.value;
+        if (name.length < 2) {
+          setAuthStatus('Please enter your name.', false);
+          return;
+        }
+        if (!isValidEmail(email)) {
+          setAuthStatus('Please enter a valid email address.', false);
+          return;
+        }
+        if (password.length < 8) {
+          setAuthStatus('Password must contain at least 8 characters.', false);
+          return;
+        }
+        const accounts = getAccounts();
+        if (accounts.some(function (account) { return account.email === email; })) {
+          setAuthStatus('An account with this email already exists.', false);
+          return;
+        }
+        try {
+          const salt = bytesToBase64(crypto.getRandomValues(new Uint8Array(16)));
+          const passwordHash = await hashPassword(password, salt);
+          accounts.push({ name: name, email: email, salt: salt, passwordHash: passwordHash });
+          saveAccounts(accounts);
+          sessionStorage.setItem(sessionKey, email);
+          setAuthStatus('Account created successfully. You are now signed in.', true);
+          signupForm.reset();
+          window.setTimeout(closeAuth, 900);
+        } catch (error) {
+          setAuthStatus(error.message || 'Account creation failed.', false);
+        }
+      });
+
+      signinForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const email = normalizeEmail(signinForm.elements.email.value);
+        const password = signinForm.elements.password.value;
+        if (!isValidEmail(email)) {
+          setAuthStatus('Please enter a valid email address.', false);
+          return;
+        }
+        const account = getAccounts().find(function (item) { return item.email === email; });
+        if (!account) {
+          setAuthStatus('No account found for this email.', false);
+          return;
+        }
+        if (password.length < 8) {
+          setAuthStatus('Invalid password.', false);
+          return;
+        }
+        try {
+          const passwordHash = await hashPassword(password, account.salt);
+          if (passwordHash !== account.passwordHash) {
+            setAuthStatus('Incorrect password.', false);
+            return;
+          }
+          sessionStorage.setItem(sessionKey, email);
+          setAuthStatus('Signed in successfully.', true);
+          signinForm.reset();
+          window.setTimeout(closeAuth, 700);
+        } catch (error) {
+          setAuthStatus(error.message || 'Sign in failed.', false);
+        }
+      });
+
+      const googleProvider = document.getElementById('google-provider');
+      if (!window.BETSIE_GOOGLE_CLIENT_ID) {
+        const googleClientMeta = document.querySelector('meta[name="google-oauth-client-id"]');
+        window.BETSIE_GOOGLE_CLIENT_ID = googleClientMeta ? googleClientMeta.content : '';
+      }
+
+      function loadGoogleIdentityServices() {
+        if (window.google && window.google.accounts && window.google.accounts.oauth2) {
+          return Promise.resolve();
+        }
+        return new Promise(function (resolve, reject) {
+          const existingScript = document.querySelector('script[data-betsie-google-signin]');
+          if (existingScript) {
+            existingScript.addEventListener('load', resolve, { once: true });
+            existingScript.addEventListener('error', function () {
+              reject(new Error('Google sign-in could not load.'));
+            }, { once: true });
+            return;
+          }
+          const script = document.createElement('script');
+          script.src = 'https://accounts.google.com/gsi/client';
+          script.async = true;
+          script.defer = true;
+          script.dataset.betsieGoogleSignin = 'true';
+          script.addEventListener('load', resolve, { once: true });
+          script.addEventListener('error', function () {
+            reject(new Error('Google sign-in could not load.'));
+          }, { once: true });
+          document.head.appendChild(script);
+        });
+      }
+
+      googleProvider.addEventListener('click', async function () {
+        const clientId = window.BETSIE_GOOGLE_CLIENT_ID || '';
+        if (!clientId || clientId.includes('YOUR_GOOGLE')) {
+          setAuthStatus('Google sign-in is not configured yet. Add the Google OAuth Web Client ID.', false);
+          return;
+        }
+        googleProvider.disabled = true;
+        setAuthStatus('Opening Google sign-in...', false);
+        try {
+          await loadGoogleIdentityServices();
+          const tokenClient = google.accounts.oauth2.initTokenClient({
+            client_id: clientId,
+            scope: 'openid email profile',
+            callback: async function (tokenResponse) {
+              if (tokenResponse.error) {
+                setAuthStatus('Google sign-in was cancelled or failed.', false);
+                googleProvider.disabled = false;
+                return;
+              }
+              try {
+                const response = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                  headers: { Authorization: 'Bearer ' + tokenResponse.access_token }
+                });
+                if (!response.ok) throw new Error('Could not verify the Google account.');
+                const profile = await response.json();
+                if (!profile.email || profile.email_verified === false) {
+                  throw new Error('A verified Google email is required.');
+                }
+                sessionStorage.setItem(sessionKey, normalizeEmail(profile.email));
+                sessionStorage.setItem('betsieGoogleProfile', JSON.stringify(profile));
+                setAuthStatus('Signed in with Google successfully.', true);
+                googleProvider.disabled = false;
+                window.setTimeout(closeAuth, 700);
+              } catch (error) {
+                setAuthStatus(error.message || 'Google sign-in failed.', false);
+                googleProvider.disabled = false;
+              }
+            },
+            error_callback: function () {
+              setAuthStatus('Google sign-in was cancelled or failed.', false);
+              googleProvider.disabled = false;
+            }
+          });
+          tokenClient.requestAccessToken({ prompt: 'select_account' });
+        } catch (error) {
+          setAuthStatus(error.message || 'Google sign-in failed.', false);
+          googleProvider.disabled = false;
+        }
+      });
+
+      setMenu(false);
+    }());
+  </script>
+</body>
+</html>
